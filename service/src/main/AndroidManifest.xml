@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_SCAN"
+        android:usesPermissionFlags="neverForLocation" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Only for the opt-in head gestures: know when the phone rings, then answer or decline. -->
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.ANSWER_PHONE_CALLS" />
+
+    <!-- Lets the service find the default assistant's ACTION_ASSIST screen (package visibility, Android 11+). -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.ASSIST" />
+        </intent>
+    </queries>
+
+    <application>
+        <service
+            android:name=".PodsService"
+            android:exported="false"
+            android:foregroundServiceType="connectedDevice" />
+        <!-- Invisible: wakes a locked phone and asks for unlock before the assistant opens. -->
+        <activity
+            android:name=".UnlockForAssistantActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <!-- Off until the owner turns it on in the accessibility settings. Presses Claude's Voice Mode button. -->
+        <service
+            android:name=".VoiceModeTapService"
+            android:exported="true"
+            android:label="@string/voice_mode_tap_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/voice_mode_tap_service" />
+        </service>
+    </application>
+</manifest>

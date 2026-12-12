@@ -1,0 +1,38 @@
+name: Device report
+description: Tell us how Pods works with your AirPods and phone
+labels: [device-report]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: AirPods model
+      placeholder: AirPods 4 (ANC)
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: Phone and Android version
+      placeholder: Galaxy S25, Android 16
+    validations:
+      required: true
+  - type: checkboxes
+    id: works
+    attributes:
+      label: What works?
+      options:
+        - label: Battery for pods and case
+        - label: In-ear detection
+        - label: Case-open popup
+        - label: Listening modes
+        - label: Conversational Awareness
+        - label: Connect when the case opens
+  - type: input
+    id: speed
+    attributes:
+      label: Connect time shown in the app
+      placeholder: Connected in 1.4 s
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else?
